@@ -26,7 +26,7 @@ const paths={
 function icon(k){return k?`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${paths[k]}"/></svg>`:''}
 function btn(a,label='',i='',cls='',title=''){return `<button type="button" data-go="${a}" class="${cls}" ${title?'aria-label="'+esc(title)+'"':''}>${icon(i)}${label}</button>`}
 const flo=(a,t,i,c='')=>btn(a,t,i,'float '+c), act=(a,t,i)=>btn(a,t,i,'action'),pri=(a,t,i,c='')=>btn(a,t,i,'primary '+c)
-let C=JSON.parse($('data').textContent),studio=null,editing=false,phase='room',cam='room',modal='',menu='',mixPanel=false,hints=false,portrait=false,fold=false,toastId,album=0,doorToken=0,activeFocus
+let C=JSON.parse($('data').textContent),studio=null,editing=false,phase='room',cam='room',modal='',menu='',hints=false,portrait=false,fold=false,toastId,album=0,doorToken=0,activeFocus
 const game={reading:true,gifts:new Set(),spin:false,open:false,bellPlayed:false,bellReturn:'room',eaten:new Set(),milk:3,hit:-99,unlock:null,unseal:0}
 let world=null,magic=-100,lightAt=-100;
 function toast(t,ms=2500){clearTimeout(toastId);$('notice').textContent=t;$('notice').classList.add('show');toastId=setTimeout(()=>$('notice').classList.remove('show'),ms)}
@@ -44,12 +44,11 @@ function bookClueAvailable(){
 }
 function camera(k,after){
  world?.live?.stop()
- $('notice').classList.remove('show');menu='';mixPanel=false;cam=k;hints=false;fold=false
+ $('notice').classList.remove('show');menu='';cam=k;hints=false;fold=false
  syncJingle();world?.focus(k,after);syncHUD()
 }
 function dialog(kind,title,body,footer='',ico='star',style=''){
  if(!modal)activeFocus=document.activeElement
- if(mixPanel){mixPanel=false;syncHUD()}
  modal=kind;$('veil').hidden=false;$('veil').className=style.includes('side')?'side':''
  html('veil',`<section class="panel ${style.replace('side','')}" role="dialog" aria-modal="true" aria-label="${esc(title)}"><header>${icon(ico)}${esc(title)}${btn('close','','close','close','关闭')}</header>${body}<div class="err" role="alert" id="error"></div>${footer?'<footer>'+footer+'</footer>':''}</section>`)
  $('veil').querySelector('button').focus({preventScroll:true})
@@ -93,7 +92,7 @@ function syncHUD(){
  else if(desk)content=`<div class="bar toys">${btn('carousel',game.spin?'停下木马':'旋转木马','music')}${btn('book',game.open?'合上书':'立体书','book')}${game.open?btn('spread','细看书页','eye'):''}${btn('nut','胡桃夹子','nut')}${btn('box','冬青信匣','heart','red')}${editing?btn('boxEdit','设置','edit'):''}${btn('hint','','aim',hints?'on':'','显示互动位置')}</div>`
  else if(cam==='spread')content=`<div class="bar">${btn('book',game.open?'合上书':'翻开书','book')}${editing?btn('other','更换图文','edit'):''}${btn('back','回到桌边','back')}</div>`
  else if(editing&&['frame','sign'].includes(cam))content=studio.closeup()
- else if(main)content=mixControl()+`<div class="bar small">${btn('hint',hints?'隐藏提示':'找找惊喜','aim')}${btn('full','','full','','全屏')}</div>`
+ else if(main)content=`<div class="bar small">${btn('hint',hints?'隐藏提示':'找找惊喜','aim')}${btn('full','','full','','全屏')}</div>`
  else if(cam==='cat')content=`<div class="bar pet" role="group" aria-label="摸摸小猫">${btn('pet-head','摸摸头')}${btn('pet-body','摸摸身体')}${btn('pet-tail','摸摸尾巴')}</div>`
  }
  html('bookHint',room&&bookClueAvailable()?btn('bell','敲响窗前的铃铛，看看驯鹿和圣诞老人','bell','float book-clue'):'')
@@ -184,18 +183,9 @@ document.addEventListener('click',e=>{
  if(phase==='room'&&aSoundAllowed(b.dataset.go))startSound()
  handle(b.dataset.go,e)
 })
-$('dock').addEventListener('input',e=>{
- if(e.target.id==='ornamentMix'){
-  if(phase==='room')startSound()
-  setOrnamentMix(+e.target.value)
- }
-})
-$('dock').addEventListener('change',e=>{
- if(e.target.id==='ornamentMix'&&editing)studio.save()
-})
 function aSoundAllowed(a){return !['audio','exit','preview','export','exportMobile','change','close','trackMenu','lyricsMode','prevTrack','nextTrack','musicEdit'].includes(a)&&!a.startsWith('pickTrack-')&&!a.startsWith('tryTrack-')}
 document.addEventListener('keydown',e=>{
- if(e.key==='Escape'){if(modal)dismiss();else if(trackMenuOpen)closeTrackMenu();else if(world?.live?.isMenuOpen())world.live.closeMenu();else if(phase==='intro'||phase==='reread')finishIntro();else if(menu||mixPanel){menu='';mixPanel=false;syncHUD()}else if(cam!=='room')handle('back');else if(!editing&&studio)studio.exit()}
+ if(e.key==='Escape'){if(modal)dismiss();else if(trackMenuOpen)closeTrackMenu();else if(world?.live?.isMenuOpen())world.live.closeMenu();else if(phase==='intro'||phase==='reread')finishIntro();else if(menu){menu='';syncHUD()}else if(cam!=='room')handle('back');else if(!editing&&studio)studio.exit()}
  if(cam==='photo'&&!modal&&e.target.id!=='musicSeek'&&/^Arrow(Left|Right)$/.test(e.key))showPhoto(album+(e.key==='ArrowRight'?1:-1))
  if(e.key==='Enter'&&modal==='lock')unlock()
  if(e.key==='Tab'&&modal){let all=[...$('veil').querySelectorAll('input:not([hidden]),button:not(:disabled),textarea,select,summary')].filter(b=>b.offsetWidth);let i=all.indexOf(document.activeElement);if(i<0||(e.shiftKey?i===0:i===all.length-1)){e.preventDefault();all[e.shiftKey?all.length-1:0]?.focus()}}

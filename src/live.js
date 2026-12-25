@@ -125,6 +125,74 @@ function extractPhotoDate(file,buffer){
  if(fm)return fm[4]?`${fm[1]}.${fm[2]}.${fm[3]} ${fm[4]}:${fm[5]}`:`${fm[1]}.${fm[2]}.${fm[3]}`
  return ''
 }
+function isVideoFile(file){
+ return /^video\/(mp4|quicktime|webm|x-m4v)$/i.test(file?.type||'')||/\.(mp4|mov|webm|m4v)$/i.test(file?.name||'')
+}
+function isImageFile(file){
+ return !isVideoFile(file)&&(!!file?.type?.startsWith('image/')||/\.(jpe?g|png|webp|heic|heif|gif|bmp|avif)$/i.test(file?.name||''))
+}
+function mediaStem(name){
+ return String(name||'').replace(/\.[^.]+$/,'').trim().toLowerCase()
+}
+function groupMediaFiles(files,singleSlot=false){
+ const entries=[],byStem=new Map()
+ for(const f of files){
+  const video=isVideoFile(f),image=isImageFile(f)
+  if(!video&&!image)continue
+  const stem=mediaStem(f.name)
+  const hit=stem?byStem.get(stem):null
+  if(video&&hit&&!hit.video){hit.video=f;continue}
+  if(image&&hit&&!hit.image){hit.image=f;continue}
+  const entry={image:image?f:null,video:video?f:null}
+  entries.push(entry)
+  if(stem&&!hit)byStem.set(stem,entry)
+ }
+ if(singleSlot&&entries.length===2&&((entries[0].image&&!entries[0].video&&!entries[1].image&&entries[1].video)||(!entries[0].image&&entries[0].video&&entries[1].image&&!entries[1].video))){
+  return [{image:entries[0].image||entries[1].image,video:entries[0].video||entries[1].video}]
+ }
+ return entries
+}
+function extractVideoDate(file,buffer){
+ try{
+  const bytes=buffer instanceof Uint8Array?buffer:new Uint8Array(buffer)
+  const scanSlice=(start,end)=>{
+   let s=''
+   for(let i=start;i<end;i+=16384)s+=String.fromCharCode(...bytes.subarray(i,Math.min(end,i+16384)))
+   const m=s.match(/(20\d{2})[-:](0[1-9]|1[0-2])[-:](0[1-9]|[12]\d|3[01])[T\s]([01]\d|2[0-3]):([0-5]\d)/)
+   return m?`${m[1]}.${m[2]}.${m[3]} ${m[4]}:${m[5]}`:''
+  }
+  const headHit=scanSlice(0,Math.min(bytes.length,65536))
+  if(headHit)return headHit
+  if(bytes.length>65536){
+   const tailHit=scanSlice(Math.max(0,bytes.length-131072),bytes.length)
+   if(tailHit)return tailHit
+  }
+ }catch{}
+ return extractPhotoDate(file,new Uint8Array(0))
+}
+async function prepareVideoFile(file){
+ if(!isVideoFile(file))throw Object.assign(Error('请选择 MP4、MOV 或 WebM 视频文件。'),{userMessage:'请选择 MP4、MOV 或 WebM 视频文件。'})
+ if(file.size>26*1048576)throw Object.assign(Error('单个实况视频请控制在 25 MB 以内，以免导出文件过大。'),{userMessage:'单个实况视频请控制在 25 MB 以内，以免导出文件过大。'})
+ const bytes=new Uint8Array(await file.arrayBuffer())
+ const date=extractVideoDate(file,bytes)
+ const lower=(file.name||'').toLowerCase()
+ let mime=/^video\/(mp4|quicktime|webm|x-m4v)$/i.test(file.type||'')?file.type.toLowerCase():(lower.endsWith('.mov')?'video/quicktime':lower.endsWith('.webm')?'video/webm':lower.endsWith('.m4v')?'video/x-m4v':'video/mp4')
+ let info=await probeVideoBlob(new Blob([bytes],{type:mime}))
+ if(!info.ok&&mime==='video/quicktime'){
+  const alt=await probeVideoBlob(new Blob([bytes],{type:'video/mp4'}))
+  if(alt.ok){mime='video/mp4';info=alt}
+ }
+ return {
+  video:'data:'+mime+';base64,'+base64(bytes),
+  size:bytes.byteLength,
+  duration:info.duration,
+  width:info.width,
+  height:info.height,
+  playable:info.ok,
+  date,
+  mime
+ }
+}
 async function extractLivePhoto(file){
  const buf=await file.arrayBuffer()
  const date=extractPhotoDate(file,buf)

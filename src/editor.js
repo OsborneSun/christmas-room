@@ -26,10 +26,9 @@ studio=(()=>{
   }
   delete frame.sub;delete frame.fit
  }
- if(config.ornament==='mochi'||config.mochi===true){config.ornament='mix';config.ornamentMix=0}
+ if(config.ornament==='mix'||config.mochi===true)config.ornament='mochi'
  else if(!ornamentOrder.includes(config.ornament))config.ornament='bauble'
- if(typeof config.ornamentMix!=='number'||!Number.isFinite(config.ornamentMix))config.ornamentMix=50
- else config.ornamentMix=clamp(Math.round(config.ornamentMix),0,100)
+ delete config.ornamentMix
  if(Array.isArray(config.photos)){
   config.photos=config.photos.slice(0,initial.photos.length).map(p=>({image:p?.image||'',text:p?.text||'',date:typeof p?.date==='string'?p.date:'',video:typeof p?.video==='string'?p.video:'',live:p?.live!==false}))
   while(config.photos.length<initial.photos.length)config.photos.push({...initial.photos[config.photos.length]})
@@ -72,7 +71,7 @@ studio=(()=>{
  return `<div class="clock" id="clock"></div><div class="settings"><div class="glass quality"><small>画质</small>${['流畅','高清','超清'].map((s,i)=>btn('quality-'+i,s,'',C.quality===i?'on':'')).join('')}</div><div class="glass wallcolor"><small>墙色</small>${[['green','冬青绿','#254631'],['clay','玫瑰陶土','#af5845'],['oat','燕麦奶油','#ebcca0']].map(([k,t,col])=>`<button data-go="wall-${k}" title="${t}" aria-label="${t}" style="--color:${col}" class="swatch ${C.wall===k?'on':''}"></button>`).join('')}</div></div>`
  }
  function dock(){
- if(fold)return mixControl()+btn('fold','','up','float','展开工具栏')
+ if(fold)return btn('fold','','up','float','展开工具栏')
  let menuBtn=(a,t,i)=>btn('menu-'+a,t,i,menu===a?'on':'')
  let sel=(a,t,i,v)=>btn(a,t,i,v?'on':'')
  let pop={
@@ -81,7 +80,7 @@ studio=(()=>{
  sound:()=>`<label>音乐<input id="volume" type="range" aria-label="音乐音量" value="${C.volume}"></label>`+btn('musicEdit','曲库与添加歌曲','music')+btn('defaultMusic','内置八音盒')+btn('letterEdit','拆信录音','letter'),
  view:()=>btn('preview','预览对方视角','eye')+btn('table','去小桌','book')+sel('hint',hints?'隐藏提示':'互动位置','aim',hints)+btn('full','全屏','full')+btn('manage','草稿管理','save')
  }
- return (pop[menu]?'<div class="pop">'+pop[menu]()+'</div>':'')+mixControl()+`<div class="bar mainbar">${menuBtn('feel','氛围','star')}${menuBtn('edit','定制','edit')}${menuBtn('sound','声音','sound')}${menuBtn('view','展示','eye')}<i></i>${btn('letterEdit','送礼','gift','red')}${btn('fold','','down','fold','收起工具栏')}</div>`
+ return (pop[menu]?'<div class="pop">'+pop[menu]()+'</div>':'')+`<div class="bar mainbar">${menuBtn('feel','氛围','star')}${menuBtn('edit','定制','edit')}${menuBtn('sound','声音','sound')}${menuBtn('view','展示','eye')}<i></i>${btn('letterEdit','送礼','gift','red')}${btn('fold','','down','fold','收起工具栏')}</div>`
  }
  function closeup(){return '<div class="bar">'+(cam==='frame'?btn('uploadFrame','上传照片','image')+btn('caption','名称与日期','edit')+btn('defaultFrame','恢复原图'):btn('signEdit','修改立牌','edit'))+btn('back','返回全景','back')+'</div>'}
  function form(id,title,content,iconName='edit'){
@@ -110,7 +109,7 @@ studio=(()=>{
  const cur=photos[idx]
  const preview=cur.video
   ?`<div class="live-preview-box" id="livePreviewBox"><img class="sample" src="${esc(cur.image)}" alt="已选实况照片"><span class="live-preview-badge">${liveIconSvg(cur.live!==false)}<span>${cur.live!==false?'实况':'实况已关'}</span></span></div><div class="live-meta"><span>实况视频 · ${formatBytes(dataUrlByteSize(cur.video))}</span><div class="actions">${act('previewLive','试播实况','play')}${act('removeVideo','移除实况')}</div></div>${check('liveOn','点击展开时自动播放实况',cur.live!==false)}`
-  :`${sample(cur.image)}<small>支持直接上传华为 / OPPO / 小米 / vivo 等实况原图自动提取动态视频，也可点击「配实况视频」为任意照片绑定短视频。</small>`
+  :`${sample(cur.image)}<small>支持安卓（华为 / OPPO / 小米 / vivo 等）实况原图自动提取；Apple 实况照片可同时选中同名照片与 .mov，或先在相册「存储为视频」后直接上传，也可点「配实况视频」绑定短视频。</small>`
  html('single',pair(field('legend','第 '+(idx+1)+' 张名称',cur.text,'text',48),field('photoDate','时间',cur.date,'text',32))+preview)
  $('legend').oninput=()=>photos[idx].text=$('legend').value
  $('photoDate').oninput=()=>photos[idx].date=$('photoDate').value
@@ -251,7 +250,7 @@ studio=(()=>{
  function chooser(accept,callback,multiple=false){
  let node=document.createElement('input');node.type='file';node.accept=accept;node.multiple=multiple;let m=modal
  node.onchange=async()=>{if(!node.files.length||m!==modal)return
- try{await callback([...node.files])}catch(err){console.error(err);toast('读取失败，请检查文件格式和大小。')}}
+ try{await callback([...node.files])}catch(err){console.error(err);toast(err?.userMessage||'读取失败，请检查文件格式和大小。',4200)}}
  node.click()
  }
  const readFile=file=>new Promise((resolve,reject)=>{let reader=new FileReader();reader.onload=()=>resolve(reader.result);reader.onerror=reject;reader.readAsDataURL(file)})
@@ -266,12 +265,12 @@ studio=(()=>{
  if(modal==='send'&&!commit())return
  backup={config:structuredClone(C),game:{...game},sound:playing,muted}
  Object.assign(game,{reading:true,spin:false,open:false,bellPlayed:false,bellReturn:'room',gifts:new Set(),eaten:new Set(),milk:3,unseal:0,unlock:null})
- mixPanel=false;resetSound();editing=false;refresh();envelope()
+ resetSound();editing=false;refresh();envelope()
  }
  function exit(){
  if(!backup)return
  doorToken++;dismiss(true);resetSound();C=backup.config;Object.assign(game,backup.game)
- mixPanel=false;editing=true;phase='room';finishIntro();camera('room');refresh();muted=backup.muted;if(backup.sound)startSound(true);backup=null
+ editing=true;phase='room';finishIntro();camera('room');refresh();muted=backup.muted;if(backup.sound)startSound(true);backup=null
  }
  function manage(){dialog('manage','本地草稿','<p>保存生效后会在当前浏览器自动保留。草稿包含原文、照片和密码，请只留给自己。导出礼物请用「送礼」。</p>',act('reset','恢复默认')+act('import','导入草稿')+pri('backup','下载草稿','save'),'save')}
  function importDraft(obj){
@@ -296,7 +295,7 @@ studio=(()=>{
  upgradeDraft(obj.config);verify(obj.config,initial)
  if(bookParts.some(([k])=>!['cover','contain'].includes(obj.config.popup[k].fit)))throw Error()
  if(![0,1,2].includes(obj.config.quality)||!['red','parch','black'].includes(obj.config.sign.style))throw Error()
- C=obj.config;resetSound();game.unlock=null;game.gifts.clear();game.eaten.clear();game.milk=3;game.open=false;game.spin=false;game.bellPlayed=false;game.bellReturn="room";menu='';mixPanel=false;dismiss(true);camera('room');refresh();save()
+ C=obj.config;resetSound();game.unlock=null;game.gifts.clear();game.eaten.clear();game.milk=3;game.open=false;game.spin=false;game.bellPlayed=false;game.bellReturn="room";menu='';dismiss(true);camera('room');refresh();save()
  }
  function click(a,e){
  let [name,k]=a.split('-')
@@ -336,34 +335,66 @@ studio=(()=>{
  case 'boxEdit':boxEdit();break
 
  case 'photoEdit':photoEdit();break
- case 'replace':case 'batch':chooser('image/*',async files=>{
-  let j=idx,liveCount=0,liveBytes=0
-  for(let f of files.slice(0,photos.length-j)){
-   const liveInfo=await extractLivePhoto(f).catch(()=>null)
-   let imgUrl
-   try{imgUrl=await photo(f,1240)}
-   catch(err){
-    if(liveInfo?.video){
-     const blob=dataUrlToBlob(liveInfo.video)
-     imgUrl=await frameFromVideoBlob(blob,1240)
-    }else throw err
+ case 'replace':case 'batch':chooser('image/*,.heic,.heif,video/quicktime,video/mp4,video/webm,.mov,.mp4,.webm,.m4v',async files=>{
+  const isBatch=a==='batch'
+  const entries=groupMediaFiles(files,!isBatch)
+  if(!entries.length)throw Object.assign(Error('请选择图片或实况视频文件。'),{userMessage:'请选择图片或实况视频文件。'})
+  let j=idx,liveCount=0,liveBytes=0,pairedCount=0
+  for(const entry of entries.slice(0,isBatch?photos.length-j:1)){
+   let imgUrl='',videoUrl='',date=''
+   if(entry.video){
+    const vidInfo=await prepareVideoFile(entry.video)
+    videoUrl=vidInfo.video
+    date=vidInfo.date
+    if(entry.image){
+     const imgDate=extractPhotoDate(entry.image,await entry.image.arrayBuffer())
+     if(imgDate)date=imgDate
+     try{imgUrl=await photo(entry.image,1240)}
+     catch(err){
+      try{imgUrl=await frameFromVideoBlob(dataUrlToBlob(videoUrl),1240)}
+      catch{
+       if(/\.(heic|heif)$/i.test(entry.image.name))throw Object.assign(Error('当前浏览器无法解码 HEIC/HEVC，请改用 Safari 或转为 JPG / H.264 视频。'),{userMessage:'当前浏览器无法解码 HEIC/HEVC，请改用 Safari 或转为 JPG / H.264 视频。'})
+       throw err
+      }
+     }
+     pairedCount++
+    }else{
+     try{imgUrl=await frameFromVideoBlob(dataUrlToBlob(videoUrl),1240)}
+     catch{throw Object.assign(Error('当前浏览器无法解码该视频编码（如 iPhone HEVC），建议用 Safari 或在相册以「最兼容」格式导出后再试。'),{userMessage:'当前浏览器无法解码该视频编码（如 iPhone HEVC），建议用 Safari 或在相册以「最兼容」格式导出后再试。'})}
+    }
+    liveCount++;liveBytes+=vidInfo.size
+   }else if(entry.image){
+    const liveInfo=await extractLivePhoto(entry.image).catch(()=>null)
+    try{imgUrl=await photo(entry.image,1240)}
+    catch(err){
+     if(liveInfo?.video){
+      const blob=dataUrlToBlob(liveInfo.video)
+      imgUrl=await frameFromVideoBlob(blob,1240)
+     }else if(/\.(heic|heif)$/i.test(entry.image.name)){
+      throw Object.assign(Error('当前浏览器不支持直接解码 HEIC 图片，请在相册转为 JPG 或同时选中同名 MOV 文件。'),{userMessage:'当前浏览器不支持直接解码 HEIC 图片，请在相册转为 JPG 或同时选中同名 MOV 文件。'})
+     }else throw err
+    }
+    if(liveInfo?.date)date=liveInfo.date
+    if(liveInfo?.video){videoUrl=liveInfo.video;liveCount++;liveBytes+=liveInfo.size}
    }
    photos[j].image=imgUrl
-   if(liveInfo?.date)photos[j].date=liveInfo.date
-   if(liveInfo?.video){photos[j].video=liveInfo.video;photos[j].live=true;liveCount++;liveBytes+=liveInfo.size}
-   else{photos[j].video='';photos[j].live=true}
+   if(date)photos[j].date=date
+   photos[j].video=videoUrl
+   photos[j].live=true
    j++
   }
   grid()
-  if(liveCount)toast(liveCount===1?`已自动识别实况照片（内嵌视频 ${formatBytes(liveBytes)}）`:`已自动识别 ${liveCount} 张实况照片（共 ${formatBytes(liveBytes)}）`,3600)
- },a==='batch');break
- case 'attachVideo':chooser('video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm',async([f])=>{
-  if(!/^video\/(mp4|quicktime|webm|x-m4v)$/.test(f.type)&&!/\.(mp4|mov|webm|m4v)$/i.test(f.name))throw Error()
-  if(f.size>26*1048576){toast('单个实况视频请控制在 25 MB 以内，以免导出文件过大。',3800);return}
-  const url=await readFile(f)
-  const normalized=url.startsWith('data:video/')?url:url.replace(/^data:[^;]*;/,'data:video/mp4;')
-  photos[idx].video=normalized;photos[idx].live=true;grid()
-  toast(`已绑定实况视频（${formatBytes(f.size)}）`,3200)
+  if(liveCount){
+   const label=pairedCount?`已自动配对 ${pairedCount} 组实况照片`:(liveCount===1?'已自动识别实况照片':`已自动识别 ${liveCount} 张实况照片`)
+   toast(`${label}（${liveCount===1?'视频 ':'共 '}${formatBytes(liveBytes)}）`,3600)
+  }
+ },true);break
+ case 'attachVideo':chooser('video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm,.m4v',async([f])=>{
+  const vidInfo=await prepareVideoFile(f)
+  photos[idx].video=vidInfo.video;photos[idx].live=true
+  if(!photos[idx].date&&vidInfo.date)photos[idx].date=vidInfo.date
+  grid()
+  toast(`已绑定实况视频（${formatBytes(vidInfo.size)}）`,3200)
  });break
  case 'removeVideo':photos[idx].video='';photos[idx].live=true;grid();break
  case 'previewLive':{
@@ -429,7 +460,7 @@ studio=(()=>{
  }
  return true
  }
- $('dock').addEventListener('input',e=>{let key=e.target.id;if(key==='ornamentMix')return;if(key==='fireSlider'){key='fire';$('fireVal').textContent=e.target.value+'%'}C[key]=+e.target.value;volume()})
+ $('dock').addEventListener('input',e=>{let key=e.target.id;if(key==='fireSlider'){key='fire';$('fireVal').textContent=e.target.value+'%'}C[key]=+e.target.value;volume()})
  $('dock').addEventListener('change',save)
  return {init,save,click,top,closeup,dock,exit}
 })()

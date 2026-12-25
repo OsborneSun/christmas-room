@@ -42,12 +42,14 @@ async function captureReplacements(page) {
   await action(page, 'back').click()
   await page.waitForFunction(() => cam === 'room' && !world.moving())
   await page.evaluate(() => handle('star'))
-  await page.locator('#ornamentMix').waitFor()
+  assert.equal(await page.locator('#ornamentMix').count(), 0)
   await page.waitForFunction(() => world.scene.getObjectByName('tree').children.filter(object =>
-    object.name.startsWith('frost-star-') && object.visible && object.scale.x > .99).length === 17)
+    object.name.startsWith('mochi-') && object.visible && object.scale.x > .99).length === 34)
+  await page.waitForFunction(() => world.coords('photo-0') === null)
   await page.screenshot({ path: path.join(review, '08-树顶切换.png') })
   await page.evaluate(() => handle('star'))
-  await page.locator('#ornamentMix').waitFor({ state: 'hidden' })
+  await page.waitForFunction(() => C.ornament === 'bauble' && world.scene.getObjectByName('tree').children.filter(object =>
+    object.name.startsWith('bauble-') && object.visible && object.scale.x > .99).length === 24 && world.coords('photo-0') !== null)
   await page.evaluate(() => boxView())
   await page.locator('#key').waitFor()
   await page.waitForTimeout(360)
@@ -133,7 +135,8 @@ async function verifyGift(browser, { filename, mobile }) {
   assert.ok(html.includes('data:audio/mpeg;base64,'))
   assert.ok(html.includes('function winterFriends('), filename + ' 缺少橘猫')
   assert.ok(html.includes('function drawHollyLid('), filename + ' 缺少信匣印花')
-  assert.ok(html.includes('function makeFrostStar('), filename + ' 缺少霜星挂饰')
+  assert.ok(html.includes('function mountOrnaments('), filename + ' 缺少奶娃挂件')
+  assert.ok(!html.includes('function makeFrostStar('), filename + ' 不应包含已移除的霜星挂饰')
   assert.ok(!/packedTabby|CW_cat1|燕叽盒子|const tinPrint|const pearlGeometry/.test(html))
 
   const context = await browser.newContext({

@@ -30,7 +30,6 @@ const editor=src('editor.js').replace('/* BOOK_EDITOR */',()=>src('book-editor.j
 let pieces={CSS:src('style.css'),DATA:JSON.stringify(data).replaceAll('<','\\u003c'),THREE:read('assets/three-r128.min.js')+'\n/*\n'+read('assets/three-LICENSE.txt')+'*/',JS:'"use strict";\nconst packedRoom="'+kit+'";const plushGeometry='+plushGeometry+';\n'+['core','assets','plush','entrance','intro','music','paper-art','popup','table','soft','room','atmosphere','interior','festival','fire','hearth','outdoors','lens','story','live'].map(s=>src(s+'.js')).join('\n;\n'),STUDIO:'<script id="editor">'+editor+'</script>'}
 pieces.JS+='\n/* MochiTree artwork\n'+read('assets/mochi/LICENSE.txt')+'*/\nconst mochiImages='+JSON.stringify(mochi)+';\n'+src('ornaments.js')
 if(bgmDir&&fs.existsSync(path.join(bgmDir,'LICENSE.txt')))pieces.JS+='\n/* Demo BGM license\n'+read(path.join(bgmDir,'LICENSE.txt'))+'*/\n'
-pieces.JS+='\n'+src('frost-star.js')
 pieces.JS+='\nconst sleighGeometry='+read('models/sleigh.json')+';\n'+src('sleigh.js')
 pieces.JS+='\nconst villageGeometry='+read('models/village.json')+';\n'
 pieces.JS+='\nconst signBowMesh='+read('models/sign-bow.json')+';\n'

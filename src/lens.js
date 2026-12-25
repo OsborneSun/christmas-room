@@ -282,7 +282,6 @@ function createLens(api,desk,tree){
   world.toys.stationery.dragCard(e.clientX-tracking.prevX,e.clientY-tracking.prevY)
   canvas.style.cursor='grabbing'
  }else if(tracking.hit?.action==='fire'&&Math.abs(dy)>Math.abs(dx)*.7){
- if(mixPanel){mixPanel=false;syncHUD()}
  C.fire=clamp(Math.round(tracking.fire+dy*180/innerHeight),0,100)
  if($('fireSlider')){$('fireSlider').value=C.fire;$('fireVal').textContent=C.fire+'%'}
 
@@ -313,7 +312,7 @@ function createLens(api,desk,tree){
  if(modal){game.unseal=0;dismiss(true)}
  camera('room')
  }
- else if(cam==='room'&&(menu||mixPanel)){menu='';mixPanel=false;syncHUD()}
+ else if(cam==='room'&&menu){menu='';syncHUD()}
  })
  canvas.addEventListener('pointercancel',e=>{
   if(tracking?.pointer!==e.pointerId)return

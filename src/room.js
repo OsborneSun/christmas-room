@@ -179,7 +179,7 @@ function makeWorld(){
  live.tick(now)
  for(let fn of tick)fn(now,Math.min(dt,.12))
  // Camera-only motion leaves all shadow casters in the same world positions.
- const token=[game.open,game.spin,game.hit,game.milk,game.eaten.size,game.gifts.size,motions.get('cat'),elapsed('cat',now)<4.7,game.unseal,!!game.unlock,cam==='box',C.photoOn,C.sign.on,C.ornament,C.ornamentMix].join('/')
+ const token=[game.open,game.spin,game.hit,game.milk,game.eaten.size,game.gifts.size,motions.get('cat'),elapsed('cat',now)<4.7,game.unseal,!!game.unlock,cam==='box',C.photoOn,C.sign.on,C.ornament].join('/')
  if(shadowState!==token){shadowState=token;shadowUntil=now+(elapsed('cat',now)<4.7?4.78:1.95)}
  if(lastShadows<0||((now<shadowUntil||game.spin)&&now-lastShadows>.08&&!lens.moving())){
  renderer.shadowMap.needsUpdate=true;lastShadows=now

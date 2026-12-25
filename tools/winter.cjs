@@ -46,7 +46,7 @@ const path=require('path'),{pathToFileURL}=require('url'),assert=require('assert
  const initial=await state()
  const counts=()=>p.evaluate(()=>{
  const objects=world.scene.getObjectByName('tree').children
- return ['bauble-','frost-star-','mochi-'].map(prefix=>objects.filter(o=>o.name.startsWith(prefix)&&o.visible).length)
+ return ['bauble-','mochi-'].map(prefix=>objects.filter(o=>o.name.startsWith(prefix)&&o.visible).length)
  })
  const checkPhotos=()=>p.evaluate(()=>{
  const missed=[]
@@ -63,17 +63,16 @@ const path=require('path'),{pathToFileURL}=require('url'),assert=require('assert
  }}
  return missed
  })
- assert.deepEqual(await counts(),[24,0,0])
+ assert.deepEqual(await counts(),[24,0])
  await hit('star');await tick(1100);assert.deepEqual(await state(),initial)
- assert.deepEqual(await counts(),[0,17,17])
+ assert.deepEqual(await counts(),[0,34])
+ assert.equal(await p.locator('#ornamentMix').count(),0)
  assert.equal(await p.evaluate(()=>world.coords('photo-0')),null)
- await p.locator('#ornamentMix').press('End');await tick(900)
- assert.deepEqual(await counts(),[0,34,0])
  await hit('tree');await tick(1100)
- assert.equal((await state()).at(-1),false);assert.deepEqual(await counts(),[0,34,0])
+ assert.equal((await state()).at(-1),false);assert.deepEqual(await counts(),[0,34])
  await hit('tree');await tick(1100)
  await hit('star');await tick(1600);assert.deepEqual(await state(),initial)
- assert.deepEqual(await counts(),[24,0,0]);assert.deepEqual(await checkPhotos(),[])
+ assert.deepEqual(await counts(),[24,0]);assert.deepEqual(await checkPhotos(),[])
  const pane=await p.evaluate(()=>{
  const q=new THREE.Vector3(2364,1260,-650).project(world.eye)
  return [(1+q.x)*innerWidth/2,(1-q.y)*innerHeight/2]})
@@ -148,11 +147,9 @@ const path=require('path'),{pathToFileURL}=require('url'),assert=require('assert
  await resize(390,844)
  await bounce()
  await hit('star');await tick(1050)
- assert.deepEqual(await counts(),[0,34,0])
- await p.locator('#ornamentMix').press('Home');await tick(1050)
- assert.deepEqual(await counts(),[0,0,34])
+ assert.deepEqual(await counts(),[0,34])
  await hit('star');await tick(280);await hit('star');await tick(175);await hit('star');await tick(1050)
- assert.deepEqual(await counts(),[24,0,0])
+ assert.deepEqual(await counts(),[24,0])
  await tick(600);assert.deepEqual(await checkPhotos(),[])
  // Pan until the bell is in reach in the portrait overview.
  for(let n=0;n<5;n++){
