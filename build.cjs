@@ -24,10 +24,10 @@ if(bgmDir){
 }
 let kit=fs.existsSync('models/room-kit.json')?require('zlib').gzipSync(fs.readFileSync('models/room-kit.json'),{level:8}).toString('base64'):''
 const mochi=['front','turn'].map(name=>'data:image/webp;base64,'+fs.readFileSync('assets/mochi/'+name+'.webp').toString('base64'))
-const {kitten}=JSON.parse(read('models/plush.json')) // Original velvet cushion, without the plush cat.
+const plushGeometry=read('models/plush.json')
 const editor=src('editor.js').replace('/* BOOK_EDITOR */',()=>src('book-editor.js'))
  .replace('/* MOBILE_EXPORT */',()=>src('mobile-export.js'))
-let pieces={CSS:src('style.css'),DATA:JSON.stringify(data).replaceAll('<','\\u003c'),THREE:read('assets/three-r128.min.js')+'\n/*\n'+read('assets/three-LICENSE.txt')+'*/',JS:'"use strict";\nconst packedRoom="'+kit+'";const plushGeometry='+JSON.stringify({kitten})+';\n'+['core','assets','orange-cat','plush','entrance','intro','music','paper-art','popup','table','soft','room','atmosphere','interior','festival','fire','hearth','outdoors','lens','story','live'].map(s=>src(s+'.js')).join('\n;\n'),STUDIO:'<script id="editor">'+editor+'</script>'}
+let pieces={CSS:src('style.css'),DATA:JSON.stringify(data).replaceAll('<','\\u003c'),THREE:read('assets/three-r128.min.js')+'\n/*\n'+read('assets/three-LICENSE.txt')+'*/',JS:'"use strict";\nconst packedRoom="'+kit+'";const plushGeometry='+plushGeometry+';\n'+['core','assets','plush','entrance','intro','music','paper-art','popup','table','soft','room','atmosphere','interior','festival','fire','hearth','outdoors','lens','story','live'].map(s=>src(s+'.js')).join('\n;\n'),STUDIO:'<script id="editor">'+editor+'</script>'}
 pieces.JS+='\n/* MochiTree artwork\n'+read('assets/mochi/LICENSE.txt')+'*/\nconst mochiImages='+JSON.stringify(mochi)+';\n'+src('ornaments.js')
 if(bgmDir&&fs.existsSync(path.join(bgmDir,'LICENSE.txt')))pieces.JS+='\n/* Demo BGM license\n'+read(path.join(bgmDir,'LICENSE.txt'))+'*/\n'
 pieces.JS+='\n'+src('frost-star.js')

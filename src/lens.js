@@ -41,7 +41,7 @@ function createLens(api,desk,tree){
  return view(aim.clone().add(V(0,0,distance)),aim,Math.atan(halfHeight/(distance-50))*360/PI)
  }
  case 'sign':return pose([-423,892,2020],[-423,640,1220],Math.max(58,Math.atan(333/665/ratio)*360/PI))
- case 'cat':return pose(...orangeCatCamera(ratio))
+ case 'cat':return pose([674,591,1800],[321,292,454],Math.max(35.8,Math.atan(525/1490/ratio)*360/PI))
  case 'window':return portrait?pose([2164,1550,1320],[2164,1500,-650],Math.max(49,Math.atan(500/1970/ratio)*360/PI)):pose([2164,1450,815],[2164,1450,-650],Math.max(35,Math.atan(703/1465/ratio)*360/PI))
  case 'table':return view(local([12,1410,2075]),local([0,200,170]),portrait?49:Math.min(40,28.9/Math.pow(tight,.68)))
  case 'spread':return view(local([-5,755,889]),local([-5,80,12]),Math.max(28,Math.atan(400/1100/ratio)*360/PI))

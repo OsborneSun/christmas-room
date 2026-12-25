@@ -97,13 +97,13 @@ const path=require('path'),{pathToFileURL}=require('url'),assert=require('assert
  await hit('cat');await tick(1100);await tick(740)
  assert.equal(await p.locator('#dock [data-go^=pet-]').count(),3)
  await snap('04_壁炉与猫')
- const eye=()=>p.evaluate(()=>world.friends.kitten.getObjectByName('hearth-cat').userData.aperture)
- assert.equal(await eye(),0)
+ const awake=()=>p.evaluate(()=>world.friends.catHead.userData.awake)
+ assert(await awake()>.7)
  for(const part of ['head','body','tail']){
  await hit('pet-'+part);await tick(790)
  assert.equal(await p.evaluate(()=>cam),'cat')
- assert(await eye()>.68)
- await tick(4100);assert.equal(await eye(),0)
+ assert(await awake()>.7)
+ await tick(4900);assert.equal(await awake(),0)
  }
  await tick(1800);await snap('05_炉边小憩')
  const bounce=async()=>{
