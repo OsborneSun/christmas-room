@@ -44,9 +44,9 @@ const digitFaces=['Bold','BoldItalic'].map((style,i)=>{
 })
 pieces.CSS='/* Offline digit subset.\n'+read('assets/digits/LICENSE.txt')+'*/\n'+digitFaces.join('\n')+'\n'+pieces.CSS
 pieces.JS+='\nconst scarfMesh='+read('models/scarf.json')+';\n'+src('scarf.js')+'\n'
-pieces.JS+='\nconst tinboxMesh='+read('models/冬青信匣/mesh.json')+';\n'+src('tinbox.js')+'\n'
-const letterDir='models/玫瑰信件/'
-const prints=Object.fromEntries(['front','back','flap','kraft','envback','rose'].map(k=>[k,'data:image/webp;base64,'+fs.readFileSync(letterDir+'贴图/'+k+'.webp').toString('base64')]))
+pieces.JS+='\nconst tinboxMesh='+read('models/tinbox/mesh.json')+';\n'+src('tinbox.js')+'\n'
+const letterDir='models/stationery/'
+const prints=Object.fromEntries(['front','back','flap','kraft','envback','rose'].map(k=>[k,'data:image/webp;base64,'+fs.readFileSync(letterDir+'textures/'+k+'.webp').toString('base64')]))
 pieces.JS+='\nconst letterPrints='+JSON.stringify(prints)+',letterMesh='+read(letterDir+'mesh.json')+';\n'+src('stationery.js')+'\n'
 let out=src('shell.html').replace(/%%(\w+)%%/g,(_,k)=>pieces[k])
 fs.writeFileSync('index.html',out)

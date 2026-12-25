@@ -1,5 +1,5 @@
 
-let ctx,bgm,amb,fxGain,noise,voiceEl,playing=false,muted=false,note=0,nextNote=0,duck=1
+let ctx,bgm,fxGain,noise,voiceEl,playing=false,muted=false,note=0,nextNote=0,duck=1
 let trackIdx=-1,trackMenuOpen=false,introCrossfaded=false,introAudioPlaying=false
 const audioBlobCache=new Map()
 // One media clock for both the audible track and its captions. Only change
@@ -193,7 +193,8 @@ function soundInit(){
    musicDeck.volume=1
    ctx.createMediaElementSource(musicDeck).connect(fadeGain).connect(deckLevel).connect(ctx.destination)
   }
-  for(let key of ['music','ambient','fx']){let g=ctx.createGain();g.connect(ctx.destination);if(key==='music')bgm=g;else if(key==='ambient')amb=g;else fxGain=g}
+  bgm=ctx.createGain();bgm.connect(ctx.destination)
+  fxGain=ctx.createGain();fxGain.connect(ctx.destination)
   noise=ctx.createBuffer(1,ctx.sampleRate*3,ctx.sampleRate)
   let vals=noise.getChannelData(0),last=0
   for(let j=0;j<vals.length;j++){last=last*.966+(rand()-.5)*.11;vals[j]=last+(rand()<.0005?rand()-.5:0)}
@@ -237,7 +238,6 @@ function volume(){
   const set=(g,v)=>g.gain.setTargetAtTime(v,ctx.currentTime,.12)
   const useBox=playing&&!musicTrack&&!hasPlaylist()&&!C.music
   set(bgm,useBox?tv:0)
-  set(amb,0)
   set(fxGain,muted?0:.53)
  }
  if(deckLevel)deckLevel.gain.setTargetAtTime(tv,ctx.currentTime,.07)

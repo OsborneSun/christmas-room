@@ -183,7 +183,7 @@ document.addEventListener('click',e=>{
  if(phase==='room'&&aSoundAllowed(b.dataset.go))startSound()
  handle(b.dataset.go,e)
 })
-function aSoundAllowed(a){return !['audio','exit','preview','export','exportMobile','change','close','trackMenu','lyricsMode','prevTrack','nextTrack','musicEdit'].includes(a)&&!a.startsWith('pickTrack-')&&!a.startsWith('tryTrack-')}
+function aSoundAllowed(a){return !['audio','exit','preview','export','exportMobile','close','trackMenu','lyricsMode','prevTrack','nextTrack','musicEdit'].includes(a)&&!a.startsWith('pickTrack-')&&!a.startsWith('tryTrack-')}
 document.addEventListener('keydown',e=>{
  if(e.key==='Escape'){if(modal)dismiss();else if(trackMenuOpen)closeTrackMenu();else if(world?.live?.isMenuOpen())world.live.closeMenu();else if(phase==='intro'||phase==='reread')finishIntro();else if(menu){menu='';syncHUD()}else if(cam!=='room')handle('back');else if(!editing&&studio)studio.exit()}
  if(cam==='photo'&&!modal&&e.target.id!=='musicSeek'&&/^Arrow(Left|Right)$/.test(e.key))showPhoto(album+(e.key==='ArrowRight'?1:-1))

@@ -126,44 +126,6 @@ const winterLight=`
  // Natural directional wrap illumination & rim sheen from the surrounding tree lights.
  outgoingLight+=diffuseColor.rgb*treeTint*(localFir*shimmer*(.28+.12*facing));
  outgoingLight+=treeTint*localFir*rim*.12;
- #elif defined(FINISH_NACRE)
- // True light-driven nacre: stable pearlescent base + directional tree-light reflections & specular glints.
- float facing=max(0.,dot(normal,normalize(vViewPosition)));
- vec3 nacreN=inverseTransformDirection(normal,viewMatrix);
- vec3 ray=reflect(-viewRay,nacreN);
- float rim=pow(1.-facing,2.4);
- vec3 film=.5+.5*cos(vec3(.5,2.6,4.7)+facing*10.+ray.x*2.2+ray.y);
- float keyLight=smoothstep(-.8,.95,dot(nacreN,normalize(vec3(-.41,.89,.55))));
- float treeWrap=smoothstep(-.55,.95,dot(nacreN,normalize(vec3(.18,.35,.92))));
- float stripes=sin(13.*nacreN.y+5.*sin(6.*nacreN.x-2.*nacreN.z));
- float silk=.5+.5*cos(32.*nacreN.z+11.*nacreN.x+2.5*stripes);
- vec3 roomAmbient=vec3(.24,.31,.48)+vec3(.30,.36,.42)*keyLight;
- // Preserve real Three.js lighting instead of swapping the base colour on toggle.
- outgoingLight=outgoingLight*vec3(.78,.82,.90)+diffuseColor.rgb*
-  (.42*roomAmbient+(.085+.085*silk)*film);
- outgoingLight*=.74+.30*keyLight;
- outgoingLight+=rim*(.028+.11*film)*vec3(.78,.92,1.);
- // Soft wrap bounce & coloured rim reflection driven smoothly by the local tree-light wave.
- float twinkleMod=.94+.06*sin(firTime*2.3+p.y*8.5+p.x*5.7);
- outgoingLight+=diffuseColor.rgb*treeTint*(localFir*twinkleMod*(.09+.21*treeWrap));
- outgoingLight+=rim*treeTint*localFir*.24;
- float glint=max(0.,dot(ray,normalize(vec3(-.55,.65,.45))));
- float gleam=max(0.,dot(ray,normalize(vec3(.78,.45,.32))));
- outgoingLight+=(pow(glint,15.)*.46+pow(glint,200.)*1.25+pow(gleam,120.)*.68)*vec3(.91,.95,1.);
- // Reflected fairy-light bokeh glints across the glossy nacre shell.
- float bokeh=pow(max(0.,1.-abs(ray.y-.24*sin(5.*ray.x))),24.)*pow(.5+.5*cos(ray.x*17.),5.);
- vec3 bokehCol=mix(vec3(.38,.30,.20),treeTint*.52,firCol);
- outgoingLight+=bokeh*bokehCol*localFir*twinkleMod;
- #elif defined(FINISH_INLAY)
- outgoingLight=outgoingLight*.92+diffuseColor.rgb*vec3(.24,.29,.36)+diffuseColor.rgb*treeTint*localFir*.28;
- #elif defined(FINISH_OPAL_CORE)
- vec3 stardust=inverseTransformDirection(normal,viewMatrix);
- float river=stardust.y+.63*stardust.x+.075*sin(stardust.z*11.+stardust.x*4.);
- float haze=pow(.5+.5*cos(river*17.),8.);
- float streak=pow(.5+.5*cos(river*17.+.18*sin(stardust.x*52.)),98.);
- outgoingLight=outgoingLight*.48+diffuseColor.rgb*vec3(.42,.58,.82);
- outgoingLight+=diffuseColor.rgb*treeTint*localFir*.18;
- outgoingLight+=mix(vec3(.17,.045,.15),vec3(.024,.18,.28),.5+.5*stardust.x)*(haze+.65*streak)*(1.+.28*localFir);
  #elif defined(FINISH_BAUBLE)
  vec3 rv=reflect(-viewRay,inverseTransformDirection(normal,viewMatrix));
  float glass=pow(max(0.,1.-abs(dot(normal,normalize(vViewPosition)))),2.48);

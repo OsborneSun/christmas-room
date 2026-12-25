@@ -1,4 +1,4 @@
-// Run from 圣诞客厅. All tests use an isolated offline browser profile.
+// Run from the repository root. All tests use an isolated offline browser profile.
 const { launchBrowser } = require('./browser.cjs')
 const path=require('path'),{pathToFileURL}=require('url'),fs=require('fs'),assert=require('assert')
 const dir='work/bells/',mode=process.argv[2]||'desktop',phone=mode.includes('phone'),gift=mode.includes('gift')

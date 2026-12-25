@@ -19,7 +19,7 @@ const path=require('path'),{pathToFileURL}=require('url'),assert=require('assert
  })
  const tick=dt=>p.evaluate(dt=>{window.stamp+=dt;world.run()},dt)
  const click=id=>p.click('[data-go="'+id+'"]',{force:true})
- const snap=async name=>{if(save){await p.mouse.move(2,2);await p.screenshot({path:'预览/'+name+'.jpg',quality:95})}}
+ const snap=async name=>{if(save){require('fs').mkdirSync('work/preview',{recursive:true});await p.mouse.move(2,2);await p.screenshot({path:'work/preview/'+name+'.jpg',quality:95})}}
  const pick=id=>p.evaluate(id=>{
  const c=world.coords(id);return {...c,action:world.pick(c.x,c.y)?.action}},id)
  const hit=async(id,expected=id)=>{
@@ -165,9 +165,9 @@ const path=require('path'),{pathToFileURL}=require('url'),assert=require('assert
  await p.evaluate(()=>feature('cat'));await tick(1320)
  for(const part of ['head','body','tail']){
   await hit('pet-'+part);await tick(710);assert.equal((await state())[0],'cat')
-  assert(await eye()>.68)
+  assert(await awake()>.68)
   await tick(4100)
-  assert.equal(await eye(),0)
+  assert.equal(await awake(),0)
  }
  assert(await p.evaluate(()=>[...document.querySelectorAll('.pet button')].every(o=>{const r=o.getBoundingClientRect();return r.left>0&&r.right<=innerWidth&&r.bottom<=innerHeight})))
  assert.deepEqual(errors,[])

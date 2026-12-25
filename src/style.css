@@ -7,7 +7,7 @@ body{background:#100b07;color:var(--cream);font:14px/1.55 var(--digits),"Microso
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer;line-height:1.2;border:0;background:transparent;padding:0;transition:filter .25s,background .25s,box-shadow .25s,color .25s;display:inline-flex;align-items:center;justify-content:center;gap:7px}
 button:disabled{opacity:.5;cursor:default}button:hover{filter:brightness(1.22)}button:focus-visible{outline:2px solid #f9c968;outline-offset:3px}
-button svg,.icon{display:inline-block;width:18px;height:18px;vertical-align:middle;flex:none}
+button svg{display:inline-block;width:18px;height:18px;vertical-align:middle;flex:none}
 #app{isolation:isolate;background:#0d0604}
 #world{touch-action:none;overflow:clip}
 #hud,#shade,#message{pointer-events:none}
@@ -168,7 +168,6 @@ input[type=range]{accent-color:#e5b562;width:103px}
 #veil{z-index:10}
 #veil.side{background:none;backdrop-filter:none;display:flex;justify-content:flex-start;padding-left:5vw;pointer-events:auto}
 #veil.side .panel{max-width:min(36vw,460px)}
-#veil.side .panel.read{max-width:min(40vw,520px)}
 .panel,.paper{color-scheme:light;background:radial-gradient(ellipse at 45% 30%,#fffbed 10%,#f6ecd5 75%,#efdfbe);color:var(--ink);border-radius:17px;padding:25px 28px;box-shadow:0 24px 80px #11070091,inset 0 0 0 1px #be9958,inset 0 0 0 5px #fff2d352;position:relative;max-height:91dvh;overflow:auto;scrollbar-color:#b99d72aa transparent;scrollbar-width:thin;width:min(92vw,504px);animation:rise .42s}
 .panel header{display:flex;align-items:center;gap:10px;font:700 20px var(--book);color:#782724;border-bottom:1px solid #99734241;padding:0 0 14px;margin:0 0 15px}
 .panel header svg{width:22px;height:22px}
@@ -191,9 +190,9 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#8b2228}
 .panel details{border-top:1px solid #aa804e44;padding:10px 0;margin:12px 0}
 summary{cursor:pointer;font-weight:600;color:#8c2926}
 .err{color:#a71723;font-size:13px;white-space:pre-wrap}
-#story .paper,.read{font-family:var(--book);font-size:17px;line-height:1.85;max-width:94vw}
+#story .paper{font-family:var(--book);font-size:17px;line-height:1.85;max-width:94vw}
 .paper{width:min(92vw,550px);padding:34px 40px}
-.paper h2,.read h2{margin:6px 0 16px;font-size:25px;text-align:center;color:#732926;border-bottom:1px solid #85522b38;padding-bottom:15px;overflow-wrap:anywhere}
+.paper h2{margin:6px 0 16px;font-size:25px;text-align:center;color:#732926;border-bottom:1px solid #85522b38;padding-bottom:15px;overflow-wrap:anywhere}
 .prose{white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;margin:12px 0}
 .autograph{text-align:right;font:21px/1.7 var(--digits),"STKaiti",KaiTi,Georgia,SimSun,serif;overflow-wrap:anywhere}
 .eyebrow{font:11px var(--digits),Georgia;letter-spacing:3px;color:#97612d;text-align:center}
@@ -230,9 +229,6 @@ summary{cursor:pointer;font-weight:600;color:#8c2926}
 @keyframes drift{from{opacity:0;transform:translateY(90px)}50%{opacity:.9}to{opacity:0;transform:translate(45px,-120px)}}
 
 
-.opening .panel{opacity:0;pointer-events:none;transition:opacity .3s}
-.read .sample{max-height:25dvh;transform:rotate(-3deg);border-bottom-width:21px;margin:24px auto}
-.read .prose{font:17px/1.9 var(--digits),STKaiti,KaiTi,Georgia,SimSun,serif}
 #app:not(.inroom) #world,#app:not(.inroom) #hud{pointer-events:none}
 #intro{pointer-events:auto}
 /* Reserve the left and right controls before centring the player. */
@@ -269,9 +265,8 @@ summary{cursor:pointer;font-weight:600;color:#8c2926}
 #message{top:59%;transform:none;left:7%;width:86%;text-align:center;max-height:36%;font-size:15px}
 #message h1{font-size:32px}
 #veil.side{align-items:flex-end;padding:0 3vw 2vh;justify-content:center}
-#veil.side .panel,#veil.side .panel.read{max-width:94vw;max-height:48dvh;width:100%}
+#veil.side .panel{max-width:94vw;max-height:48dvh;width:100%}
 #veil.side:has(#pass) .panel{max-height:84dvh}
-#veil.side:has(.prose) .panel{max-height:64dvh}
 }
 
 
@@ -279,14 +274,14 @@ summary{cursor:pointer;font-weight:600;color:#8c2926}
 #veil.side .panel{z-index:1}
 
 
-#app,#world,#stage,#view,#room,#desk{overflow:clip}
+#app,#world{overflow:clip}
 #dock{width:max-content;transition:opacity .32s}
 .travelling :is(#dock,#bookHint){opacity:0;pointer-events:none;transition-duration:.14s}
 #message{padding:10px 16px;scrollbar-width:thin}
 #app:has(#veil.side:not([hidden])) #topleft{z-index:11}
 #app:has(#veil.side:not([hidden])) .soundpill-wrap{visibility:hidden}
 @media(min-aspect-ratio:1/1){
-#veil.side .panel,#veil.side .panel.read{max-height:80dvh;margin-top:5dvh}
+#veil.side .panel{max-height:80dvh;margin-top:5dvh}
 }
 @media(max-width:610px){.bar.toys button{padding:8px 6px;font-size:11px}.bar.toys{gap:0}.mainbar{padding:6px}.bar:not(.toys) button{padding-inline:9px}}
 
@@ -301,12 +296,7 @@ summary{cursor:pointer;font-weight:600;color:#8c2926}
 .pin:after{content:'';width:6px;height:6px;background:#fff9db;border-radius:100%}
 #shade{pointer-events:none}
 #veil.side:not([hidden]){pointer-events:none}
-#veil.side:not(.opening) .panel{pointer-events:auto}
-#veil.side .panel.read header{overflow-wrap:anywhere}
-@media(max-aspect-ratio:1/1){
- #veil.side:has(.prose) .panel.read{max-height:44dvh}
- #veil.side .panel.read .prose{line-height:1.64;font-size:16px}
-}
+#veil.side .panel{pointer-events:auto}
 
 
 .album>small{white-space:nowrap;color:var(--gold)}
@@ -373,7 +363,6 @@ summary{cursor:pointer;font-weight:600;color:#8c2926}
 .track-row input{padding:6px 8px;font-size:13px}
 .track-row .tmeta{font-size:11px;color:#8a654a;white-space:nowrap}
 .track-row .tbtn{padding:5px 8px;border-radius:16px;font-size:11px;border:1px solid #bf9f6d75;background:#fffdf7;color:#5b3822}
-.track-row .tbtn.on{background:#942a29;color:#fff4dc;border-color:#84201f}
 .track-row .tbtn.del{color:#9a2626}
 .track-empty{padding:14px;text-align:center;border-radius:10px;background:#fffaf088;border:1px dashed #c5a47480;color:#7e5a40;font-size:13px}
 @media(max-width:750px),(max-height:560px){

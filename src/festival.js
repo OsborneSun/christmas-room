@@ -439,7 +439,7 @@ function buildFestival(a){
  signM.map.needsUpdate=true
  }
  edits.push(()=>{
- photos.forEach(({p,card},i)=>{p.visible=C.photoOn&&C.ornament!=='mix';if(C.photoOn&&C.photos[i]){card.draw(C.photos[i].image);printCaption(photos[i]);touches.find(r=>r.obj===p).name='#'+(i+1)+' '+C.photos[i].text}})
+ photos.forEach(({p,card},i)=>{p.visible=C.photoOn&&C.ornament!=='mochi';if(C.photoOn&&C.photos[i]){card.draw(C.photos[i].image);printCaption(photos[i]);touches.find(r=>r.obj===p).name='#'+(i+1)+' '+C.photos[i].text}})
  ornamentApi?.syncPhotos?.()
  const caption=[C.frame.text,C.frame.date].map(value=>value.replace(/\s+/g,' ').trim()).filter(Boolean).join(' · ')
  print.draw(C.frame.image,caption)

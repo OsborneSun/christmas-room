@@ -229,7 +229,7 @@ function createLiveController(tree){
 
  const blobCache=new Map()
  const FADE_IN=.16,FADE_OUT=.46
- let mode='idle',index=-1,token=0,startedAt=0,settleAt=0,settleDur=FADE_OUT,currentUrl='',preparedIndex=-1,menuOpen=false,mutedFallback=false,audioWired=false,liveAudioCtx=null
+ let mode='idle',index=-1,token=0,startedAt=0,settleAt=0,settleDur=FADE_OUT,currentUrl='',menuOpen=false,mutedFallback=false,audioWired=false,liveAudioCtx=null
 
  function ensureAudioBoost(){
   if(audioWired)return
@@ -288,7 +288,7 @@ function createLiveController(tree){
  function stop({keepMenu=false}={}){
   token++
   const prev=index
-  mode='idle';index=-1;preparedIndex=-1;mutedFallback=false
+  mode='idle';index=-1;mutedFallback=false
   if(!keepMenu)menuOpen=false
   try{video.pause()}catch{}
   restoreIndex(prev)
@@ -300,7 +300,6 @@ function createLiveController(tree){
   if(!isEnabled(i))return
   const dataUrl=C.photos[i].video,src=blobFor(dataUrl)
   if(!src)return
-  preparedIndex=i
   wakeAudio()
   video.muted=false;video.volume=1
   if(currentUrl!==src){

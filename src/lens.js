@@ -183,7 +183,7 @@ function createLens(api,desk,tree){
  }
  if((cam==='photo'&&id==='photo-'+album)||(['frame','sign'].includes(cam)&&id===cam))return 'stay'
  if(cam==='room'){
- if(C.ornament==='mix'&&id.startsWith('photo-'))return null
+ if(C.ornament==='mochi'&&id.startsWith('photo-'))return null
  if(id.startsWith('pet-'))return 'cat'
  if(id==='unfold')return 'go-13'
  const specials={nut:'go-19',book:'go-12',carousel:'go-18',box:'go-13'}
@@ -223,7 +223,7 @@ function createLens(api,desk,tree){
  ndc.set(x/innerWidth*2-1,1-y/innerHeight*2)
  ray.setFromCamera(ndc,eye)
  for(let r of ray.intersectObjects(picks,false)){
- let o=r.object,id=o.userData.petZones?.[r.faceIndex]||o.userData.action
+ let o=r.object,id=o.userData.action
  if(!isShown(o))continue
  if(modal==='inspectTin'&&!o.userData.tinShell)continue
  let action=alias(id)

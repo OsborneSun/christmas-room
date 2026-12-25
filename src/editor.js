@@ -1,7 +1,7 @@
 
 studio=(()=>{
  const shell=$('app').outerHTML,initial=JSON.parse($('data').textContent)
- let db,dirty=false,idx=0,photos,recording,backup,rev=0,signDraft,editorLiveUrl='',tracksDraft=[],introTrackDraft=0,roomTrackDraft=1,introCueDraft=18
+ let db,idx=0,photos,recording,backup,editorLiveUrl='',tracksDraft=[],introTrackDraft=0,roomTrackDraft=1,introCueDraft=18
  let frameRevision=0
  /* BOOK_EDITOR */
  function restoreTrack(t){
@@ -44,6 +44,7 @@ studio=(()=>{
  config.roomTrack=Number.isInteger(config.roomTrack)&&config.roomTrack>=0&&config.roomTrack<tn?config.roomTrack:(initial.roomTrack<tn?initial.roomTrack:Math.min(1,Math.max(0,tn-1)))
  config.introCue=typeof config.introCue==='number'&&Number.isFinite(config.introCue)&&config.introCue>0?config.introCue:(initial.introCue||18)
  delete config.mochi
+ delete config.crackle
  delete config.room;delete config.wood;delete config.fireText
  }
  async function init(){
@@ -421,7 +422,7 @@ studio=(()=>{
  else camera('table',()=>camera('spread',unfold))
  }
  break
- case 'musicEdit':case 'change':musicEdit();break
+ case 'musicEdit':musicEdit();break
  case 'addTracks':chooser('audio/*,.mp3,.ogg,.m4a,.wav,.aac,.flac',async files=>{
   let added=0
   for(const f of files){
