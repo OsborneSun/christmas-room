@@ -1,0 +1,101 @@
+{
+  "title": "圣诞客厅 · 冬日来信",
+  "to": "冬日访客",
+  "from": "冬日客厅",
+  "heading": "欢迎来过圣诞夜",
+  "letter": "今晚的炉火已经点亮，窗外也开始落雪。\n\n拆开这封信，来客厅坐一会儿。树上的照片、小桌上的礼物和窗边的铃铛，都等你去看看。",
+  "intro": true,
+  "spell": true,
+  "headline": "Merry Christmas",
+  "greet": "",
+  "blessing": "愿你在这个冬天，\n总能找到一盏为你亮着的灯。",
+  "date": "2025-12-25",
+  "frame": {
+    "text": "雪落山村",
+    "date": "12.25"
+  },
+  "photos": [
+    "雾窗上的心",
+    "雪地里的手套",
+    "冬日有轨电车",
+    "圣诞树下的小猫",
+    "草莓点心",
+    "松林小屋",
+    "夜色中的木马",
+    "雨夜倒影",
+    "海边的星火",
+    "一起走过的雪街",
+    "灯火山村",
+    "窗边的雪人",
+    "松枝上的灯光"
+  ],
+  "photoOn": true,
+  "sign": {
+    "on": true,
+    "first": "Merry",
+    "second": "Christmas",
+    "recipient": "",
+    "style": "red",
+    "days": false
+  },
+  "box": {
+    "image": "",
+    "title": "",
+    "body": "",
+    "pass": "1225",
+    "hint": "圣诞节的月和日，四位数字"
+  },
+  "rewards": [
+    "姜饼小人",
+    "一颗金星",
+    "平安铃",
+    "雪花水晶",
+    "一颗爱心",
+    "一条围巾"
+  ],
+  "wall": "green",
+  "quality": 1,
+  "fire": 68,
+  "lights": true,
+  "ornament": "bauble",
+  "ornamentMix": 50,
+  "color": false,
+  "aurora": true,
+  "music": "",
+  "song": "冬夜八音盒",
+  "tracks": [],
+  "introTrack": 0,
+  "roomTrack": 0,
+  "introCue": 18,
+  "voice": "",
+  "volume": 42,
+  "crackle": 0,
+  "packMusic": true,
+  "popup": {
+    "heading": "Christmas Eve",
+    "foot": "✧    D E C E M B E R     2 5    ✧",
+    "left": "雪落在屋顶上，\n炉火照亮了窗边。",
+    "cover": {
+      "image": "",
+      "fit": "cover"
+    },
+    "sky": {
+      "image": "",
+      "fit": "cover"
+    },
+    "village": {
+      "image": "",
+      "fit": "contain"
+    },
+    "guest": {
+      "image": "",
+      "fit": "contain"
+    },
+    "forest": {
+      "image": "",
+      "fit": "contain"
+    }
+  },
+  "book": "在初雪落下之前",
+  "page": "驯鹿踏过松林，钟声从远处传到窗前。"
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#160e0a">
+<title>圣诞客厅</title>
+<style id="base">%%CSS%%</style>
+</head>
+<body>
+<main id="app">
+<div id="world"><div id="points"></div></div>
+<div id="shade"></div>
+<div id="hud"></div>
+<div id="story" hidden></div>
+<canvas id="intro" hidden></canvas><div id="message" hidden></div>
+<div id="topleft"></div><div id="topright"></div>
+<div id="bottom">
+<div id="veil" hidden></div>
+<div id="notice" role="status"></div>
+<div id="bookHint"></div>
+<div id="lyricStage">
+<div id="lyricPrev" aria-hidden="true" dir="auto"></div>
+<div id="lyrics" hidden aria-label="歌词" dir="auto"></div>
+<div id="lyricNext" aria-hidden="true" dir="auto"></div>
+</div>
+<div id="dock"></div>
+</div>
+</main>
+<script id="data" type="application/json">%%DATA%%</script>
+<script id="three">%%THREE%%</script>
+<script id="runtime">%%JS%%</script>
+%%STUDIO%%
+<script id="launch">start()</script>
+</body>
+</html>

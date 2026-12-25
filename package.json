@@ -1,0 +1,17 @@
+{
+  "name": "christmas-room",
+  "version": "0.1.0",
+  "license": "MIT",
+  "private": true,
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "node build.cjs",
+    "export": "node tools/export.cjs",
+    "verify": "node tools/verify.cjs"
+  },
+  "devDependencies": {
+    "playwright": "1.62.1"
+  }
+}

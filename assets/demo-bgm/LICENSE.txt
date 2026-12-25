@@ -1,0 +1,14 @@
+Demo background music tracks included in this directory are licensed under
+Creative Commons: By Attribution 4.0 License (CC BY 4.0).
+http://creativecommons.org/licenses/by/4.0/
+
+1. "Aquarium" Kevin MacLeod (incompetech.com)
+   Based on Camille Saint-Saens' "Aquarium" (Carnival of the Animals, public domain).
+   Source file: Aquarium.mp3
+   Licensed under Creative Commons: By Attribution 4.0 License
+   http://creativecommons.org/licenses/by/4.0/
+
+2. "Simple Duet" Kevin MacLeod (incompetech.com)
+   Source file: Simple Duet.mp3
+   Licensed under Creative Commons: By Attribution 4.0 License
+   http://creativecommons.org/licenses/by/4.0/
